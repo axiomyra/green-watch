@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Green Watch by Axiomyra</title>
+<meta name="description" content="Compares two satellite-style images of the same place and measures where the forest has gone.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#26215C;--panel:#3C3489;--ink:#EEEDFE;--soft:#CECBF6;--teal:#5DCAA5;--hot:#FF7D5C;--violet:#7F77DD}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:24px 20px 56px}a{color:var(--teal)}
+.brand{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;min-height:44px}.brand svg{width:30px}
+h1{font:600 clamp(2.2rem,6vw,3.6rem)/1.05 Syne,system-ui,sans-serif;letter-spacing:-.02em;margin:20px 0 10px}h2{font:600 1.4rem/1.2 Syne,system-ui,sans-serif;margin:0 0 8px}
+.lead{max-width:60ch;color:var(--soft);margin:0 0 24px}.demo{display:grid;gap:28px;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}
+@media(max-width:760px){.demo{grid-template-columns:minmax(0,1fr)}}canvas{width:100%;height:auto;display:block;border-radius:14px;background:#1D1949}
+button,input,textarea{font:inherit;border-radius:10px;border:2px solid var(--violet);background:transparent;color:var(--ink);padding:10px 16px;min-height:46px}
+button{cursor:pointer}button.main{background:var(--teal);border-color:var(--teal);color:#1B1745}button:hover{border-color:var(--ink)}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}.big{font:600 2.4rem/1.1 Syne,system-ui,sans-serif;color:var(--teal);margin:0}.big.bad{color:var(--hot)}.small{color:var(--soft);margin:0 0 18px}
+input,textarea{width:100%}label{display:block;margin:0 0 6px}textarea{min-height:220px;font-size:.95rem}ul{padding-left:1.1em;margin:0 0 18px}footer{margin-top:40px;color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<a class="brand" href="https://www.axiomyra.workers.dev"><svg viewBox="10 10 80 82" aria-hidden="true"><path d="M16 84 50 18 84 84" fill="none" stroke="#EEEDFE" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><circle cx="50" cy="70" r="10" fill="#5DCAA5"/></svg>axiomyra</a>
+<h1>Green Watch</h1>
+<p class="lead">Compares two satellite-style images of the same place and measures where the forest has gone.</p>
+<div class="demo"><canvas width="720" height="720" role="img" aria-label="Image of forest, open ground and a river, with cleared areas outlined"></canvas><div><div class="row"><button id="v0">Before</button><button id="v1">After</button><button id="v2">Plant health</button><button class="main" id="v3">Find changes</button><button id="new">New area</button></div><p class="big bad" id="ha">0 hectares</p><p class="small" id="note" aria-live="polite"></p><h2>How it works</h2><p>Healthy plants reflect a lot of near infrared light, which our eyes can't see. NDVI compares it with red light and gives each pixel a plant score. Where the score drops sharply, plants have gone.</p></div></div>
+<footer>All data here is made up. The code is free to use under the MIT licence: <a href="https://github.com/axiomyra/green-watch">see it on GitHub</a>.</footer>
+</main>
+<script src="green-watch.js"></script>
+<script>
+const cv=document.querySelector('canvas'),g=cv?cv.getContext('2d'):null,$=s=>document.querySelector(s),TEAL='#5DCAA5',HOT='#FF7D5C',PALE='#EEEDFE',VIOLET='#7F77DD';
+const G=GreenWatch,N=160;let s,r,a,b,seed=4;const off=document.createElement('canvas');off.width=off.height=N;const o=off.getContext('2d'),m3=(u,v,k)=>u.map((x,i)=>x+(v[i]-x)*Math.min(1,Math.max(0,k)));
+function show(v){const nd=v===0?a:b,im=v===0?s.before:s.after,d=o.createImageData(N,N);for(let i=0;i<N*N;i++){const w=im.nir[i]<.12&&nd[i]<0;let q=v===2?(nd[i]<0?[24,20,60]:nd[i]<.3?m3([255,125,92],[127,119,221],nd[i]/.3):m3([127,119,221],[93,202,165],(nd[i]-.3)/.3)):w?[38,84,122]:m3([186,156,112],[30,88,54],(nd[i]-.12)/.62);if(v===3&&r.mask[i])q=[255,125,92];d.data.set([q[0],q[1],q[2],255],i*4)}o.putImageData(d,0,0);g.drawImage(off,0,0,720,720);const u=720/N;if(v===3)r.patches.forEach(p=>{g.strokeStyle=PALE;g.lineWidth=4;g.strokeRect(p.x*u-8,p.y*u-8,p.w*u+16,p.h*u+16)});$('#ha').textContent=(v===3?r.patches.reduce((q,p)=>q+p.hectares,0).toFixed(1)+' hectares':['Before','After','Plant health'][v]);$('#note').textContent=v===3?r.patches.length+' cleared areas found':v===2?'Second date. Teal: healthy plants. Orange: bare ground.':v===1?'Can you see what changed?':'First date'}
+[0,1,2,3].forEach(v=>$('#v'+v).onclick=()=>show(v));$('#new').onclick=()=>{s=G.scenes(N,++seed,3);a=G.ndvi(s.before);b=G.ndvi(s.after);r=G.findLoss(s.before,s.after,N);show(0)};
+$('#new').onclick();
+</script>
+</body>
+</html>
