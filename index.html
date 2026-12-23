@@ -5,34 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Green Watch by Axiomyra</title>
 <meta name="description" content="Compares two satellite-style images of the same place and measures where the forest has gone.">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#26215C;--panel:#3C3489;--ink:#EEEDFE;--soft:#CECBF6;--teal:#5DCAA5;--hot:#FF7D5C;--violet:#7F77DD}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 "Space Grotesk",system-ui,sans-serif}
-main{max-width:1080px;margin:auto;padding:24px 20px 56px}a{color:var(--teal)}
-.brand{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;min-height:44px}.brand svg{width:30px}
-h1{font:600 clamp(2.2rem,6vw,3.6rem)/1.05 Syne,system-ui,sans-serif;letter-spacing:-.02em;margin:20px 0 10px}h2{font:600 1.4rem/1.2 Syne,system-ui,sans-serif;margin:0 0 8px}
-.lead{max-width:60ch;color:var(--soft);margin:0 0 24px}.demo{display:grid;gap:28px;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}
-@media(max-width:760px){.demo{grid-template-columns:minmax(0,1fr)}}canvas{width:100%;height:auto;display:block;border-radius:14px;background:#1D1949}
-button,input,textarea{font:inherit;border-radius:10px;border:2px solid var(--violet);background:transparent;color:var(--ink);padding:10px 16px;min-height:46px}
-button{cursor:pointer}button.main{background:var(--teal);border-color:var(--teal);color:#1B1745}button:hover{border-color:var(--ink)}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}.big{font:600 2.4rem/1.1 Syne,system-ui,sans-serif;color:var(--teal);margin:0}.big.bad{color:var(--hot)}.small{color:var(--soft);margin:0 0 18px}
-input,textarea{width:100%}label{display:block;margin:0 0 6px}textarea{min-height:220px;font-size:.95rem}ul{padding-left:1.1em;margin:0 0 18px}footer{margin-top:40px;color:var(--soft)}
+:root{color-scheme:light;--leaf:#CFE3A4;--deep:#143D24;--pink:#C9005F}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--leaf);color:var(--deep);font:1.1rem/1.55 Karla,system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(5vw,16px)}.brand{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none;min-height:44px;font-weight:600}.brand svg{width:26px}
+h1{font:400 clamp(3.2rem,12vw,10rem)/.9 "Young Serif",Georgia,serif;letter-spacing:-.045em;text-align:center;margin:0 12px -.16em}h2{font:400 1.7rem/1.1 "Young Serif",Georgia,serif;margin:0 0 8px}p{margin:0}
+.plate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,620px) minmax(0,1fr);gap:32px;align-items:end;padding:0 max(5vw,16px)}
+figure{margin:0;position:relative}canvas{width:100%;height:auto;display:block;border-radius:50% 50% 0 0/38% 38% 0 0}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--deep)}button{font:600 1rem Karla,system-ui,sans-serif;min-height:54px;border:0;padding:4px 8px;cursor:pointer;background:var(--deep);color:#F2F8E2}button:hover{background:#265C39}button[aria-pressed=true]{background:#F7FBEA;color:var(--deep)}#v3[aria-pressed=true]{background:var(--pink);color:#fff}:focus-visible{outline:3px solid var(--pink);outline-offset:-5px}
+#new{background:transparent;color:inherit;border:2px solid;border-radius:99px;padding:0 22px;min-height:46px}#new:hover{background:var(--deep);color:var(--leaf)}#new:focus-visible{outline-offset:3px}
+.left{padding-bottom:20px}.right{padding-bottom:20px}.big{font:400 clamp(2.3rem,4vw,3.8rem)/1 "Young Serif",Georgia,serif;letter-spacing:-.03em;margin-bottom:8px}.big.bad{color:var(--pink)}
+.how{background:var(--deep);color:#EAF4D2;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:32px;padding:clamp(32px,5vw,64px) max(5vw,16px)}footer{padding:22px max(5vw,16px)}a{color:inherit}
+@media(max-width:940px){.plate{grid-template-columns:minmax(0,1fr);gap:18px}.left{order:3}.right{order:2;padding:0}figure{max-width:620px;width:100%;margin:auto}}
+@media(max-width:480px){button{font-size:.95rem}}
 </style>
 </head>
 <body>
 <main>
-<a class="brand" href="https://www.axiomyra.workers.dev"><svg viewBox="10 10 80 82" aria-hidden="true"><path d="M16 84 50 18 84 84" fill="none" stroke="#EEEDFE" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><circle cx="50" cy="70" r="10" fill="#5DCAA5"/></svg>axiomyra</a>
+<header><a class="brand" href="https://www.axiomyra.workers.dev"><svg viewBox="10 10 80 82" aria-hidden="true"><path d="M16 84 50 18 84 84" fill="none" stroke="currentColor" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><circle cx="50" cy="70" r="10" fill="#C9005F"/></svg>axiomyra</a><button id="new">New area</button></header>
 <h1>Green Watch</h1>
-<p class="lead">Compares two satellite-style images of the same place and measures where the forest has gone.</p>
-<div class="demo"><canvas width="720" height="720" role="img" aria-label="Image of forest, open ground and a river, with cleared areas outlined"></canvas><div><div class="row"><button id="v0">Before</button><button id="v1">After</button><button id="v2">Plant health</button><button class="main" id="v3">Find changes</button><button id="new">New area</button></div><p class="big bad" id="ha">0 hectares</p><p class="small" id="note" aria-live="polite"></p><h2>How it works</h2><p>Healthy plants reflect a lot of near infrared light, which our eyes can't see. NDVI compares it with red light and gives each pixel a plant score. Where the score drops sharply, plants have gone.</p></div></div>
-<footer>All data here is made up. The code is free to use under the MIT licence: <a href="https://github.com/axiomyra/green-watch">see it on GitHub</a>.</footer>
+<div class="plate">
+<div class="left"><h2>Where did the forest go?</h2><p>Two satellite-style images of one place, taken on two dates. Compare them yourself, then let the page find and measure what was cleared.</p></div>
+<figure><canvas width="720" height="720" role="img" aria-label="Image of forest, open ground and a river, with cleared areas outlined"></canvas><div class="tabs" role="group" aria-label="Choose an image"><button id="v0">Before</button><button id="v1">After</button><button id="v2">Health</button><button id="v3">Find loss</button></div></figure>
+<div class="right"><p class="big" id="ha"></p><p id="note" aria-live="polite"></p></div>
+</div>
+<div class="how"><div><h2>Light we can't see</h2><p>Healthy plants reflect a lot of near infrared light. Our eyes miss it, but satellites don't.</p></div><div><h2>A score for every pixel</h2><p>NDVI compares near infrared with red light and gives each pixel a plant score.</p></div><div><h2>A sudden drop</h2><p>Where the score falls sharply between the two dates, plants have gone. The page groups those pixels and measures them.</p></div></div>
+<footer>The images are made up. The code is free to use under the MIT licence: <a href="https://github.com/axiomyra/green-watch">see it on GitHub</a>.</footer>
 </main>
 <script src="green-watch.js"></script>
 <script>
-const cv=document.querySelector('canvas'),g=cv?cv.getContext('2d'):null,$=s=>document.querySelector(s),TEAL='#5DCAA5',HOT='#FF7D5C',PALE='#EEEDFE',VIOLET='#7F77DD';
-const G=GreenWatch,N=160;let s,r,a,b,seed=4;const off=document.createElement('canvas');off.width=off.height=N;const o=off.getContext('2d'),m3=(u,v,k)=>u.map((x,i)=>x+(v[i]-x)*Math.min(1,Math.max(0,k)));
-function show(v){const nd=v===0?a:b,im=v===0?s.before:s.after,d=o.createImageData(N,N);for(let i=0;i<N*N;i++){const w=im.nir[i]<.12&&nd[i]<0;let q=v===2?(nd[i]<0?[24,20,60]:nd[i]<.3?m3([255,125,92],[127,119,221],nd[i]/.3):m3([127,119,221],[93,202,165],(nd[i]-.3)/.3)):w?[38,84,122]:m3([186,156,112],[30,88,54],(nd[i]-.12)/.62);if(v===3&&r.mask[i])q=[255,125,92];d.data.set([q[0],q[1],q[2],255],i*4)}o.putImageData(d,0,0);g.drawImage(off,0,0,720,720);const u=720/N;if(v===3)r.patches.forEach(p=>{g.strokeStyle=PALE;g.lineWidth=4;g.strokeRect(p.x*u-8,p.y*u-8,p.w*u+16,p.h*u+16)});$('#ha').textContent=(v===3?r.patches.reduce((q,p)=>q+p.hectares,0).toFixed(1)+' hectares':['Before','After','Plant health'][v]);$('#note').textContent=v===3?r.patches.length+' cleared areas found':v===2?'Second date. Teal: healthy plants. Orange: bare ground.':v===1?'Can you see what changed?':'First date'}
+const cv=document.querySelector('canvas'),g=cv.getContext('2d'),$=s=>document.querySelector(s),G=GreenWatch,N=160;let s,r,a,b,seed=4;
+const off=document.createElement('canvas');off.width=off.height=N;const o=off.getContext('2d'),m3=(u,v,k)=>u.map((x,i)=>x+(v[i]-x)*Math.min(1,Math.max(0,k)));
+function show(v){const nd=v===0?a:b,im=v===0?s.before:s.after,d=o.createImageData(N,N);
+for(let i=0;i<N*N;i++){const w=im.nir[i]<.12&&nd[i]<0;let q=v===2?(nd[i]<0?[205,226,234]:nd[i]<.3?m3([201,0,95],[250,226,150],nd[i]/.3):m3([250,226,150],[16,110,52],(nd[i]-.3)/.3)):w?[52,112,140]:m3([204,176,122],[28,92,44],(nd[i]-.12)/.62);if(v===3)q=r.mask[i]?[232,0,112]:m3(q,[247,251,234],.45);d.data.set([...q.slice(0,3),255],i*4)}
+o.putImageData(d,0,0);g.drawImage(off,0,0,720,720);const u=720/N;if(v===3)r.patches.forEach(p=>{const x=p.x*u-9,y=p.y*u-9,w=p.w*u+18,h=p.h*u+18;g.strokeStyle='#143D24';g.lineWidth=4;g.strokeRect(x,y,w,h);const t=p.hectares.toFixed(1)+' ha';g.font='600 24px Karla,sans-serif';const tw=g.measureText(t).width+18,ty=y>40?y-34:y+h,tx=Math.min(x-2,720-tw);g.fillStyle='#143D24';g.fillRect(tx,ty,tw,34);g.fillStyle='#fff';g.textBaseline='middle';g.fillText(t,tx+9,ty+18)});
+[0,1,2,3].forEach(k=>$('#v'+k).setAttribute('aria-pressed',k===v));$('#ha').classList.toggle('bad',v===3);
+$('#ha').textContent=v===3?r.patches.reduce((q,p)=>q+p.hectares,0).toFixed(1)+' hectares':['Before','After','Plant health'][v];
+$('#note').textContent=v===3?'of forest gone, in '+r.patches.length+' cleared areas.':v===2?'On the second date. Green is healthy, pink is bare ground.':v===1?'The second date. Can you see what changed?':'The first date. Remember where the forest is.'}
 [0,1,2,3].forEach(v=>$('#v'+v).onclick=()=>show(v));$('#new').onclick=()=>{s=G.scenes(N,++seed,3);a=G.ndvi(s.before);b=G.ndvi(s.after);r=G.findLoss(s.before,s.after,N);show(0)};
 $('#new').onclick();
 </script>
